@@ -15,22 +15,22 @@ map("n", "<S-h>", ":bprevious<CR>")
 map("n", "<leader>q", ":BufferClose<CR>")
 map("n", "<leader>Q", ":BufferClose!<CR>")
 map("n", "<leader>U", "::bufdo bd<CR>") --close all
-map('n', '<leader>vs', ':vsplit<CR>:bnext<CR>') --ver split + open next buffer
+map("n", "<leader>vs", ":vsplit<CR>:bnext<CR>") --ver split + open next buffer
 
 -- buffer position nav + reorder
-map('n', '<AS-h>', '<Cmd>BufferMovePrevious<CR>')
-map('n', '<AS-l>', '<Cmd>BufferMoveNext<CR>')
-map('n', '<A-1>', '<Cmd>BufferGoto 1<CR>')
-map('n', '<A-2>', '<Cmd>BufferGoto 2<CR>')
-map('n', '<A-3>', '<Cmd>BufferGoto 3<CR>')
-map('n', '<A-4>', '<Cmd>BufferGoto 4<CR>')
-map('n', '<A-5>', '<Cmd>BufferGoto 5<CR>')
-map('n', '<A-6>', '<Cmd>BufferGoto 6<CR>')
-map('n', '<A-7>', '<Cmd>BufferGoto 7<CR>')
-map('n', '<A-8>', '<Cmd>BufferGoto 8<CR>')
-map('n', '<A-9>', '<Cmd>BufferGoto 9<CR>')
-map('n', '<A-0>', '<Cmd>BufferLast<CR>')
-map('n', '<A-p>', '<Cmd>BufferPin<CR>')
+map("n", "<AS-h>", "<Cmd>BufferMovePrevious<CR>")
+map("n", "<AS-l>", "<Cmd>BufferMoveNext<CR>")
+map("n", "<A-1>", "<Cmd>BufferGoto 1<CR>")
+map("n", "<A-2>", "<Cmd>BufferGoto 2<CR>")
+map("n", "<A-3>", "<Cmd>BufferGoto 3<CR>")
+map("n", "<A-4>", "<Cmd>BufferGoto 4<CR>")
+map("n", "<A-5>", "<Cmd>BufferGoto 5<CR>")
+map("n", "<A-6>", "<Cmd>BufferGoto 6<CR>")
+map("n", "<A-7>", "<Cmd>BufferGoto 7<CR>")
+map("n", "<A-8>", "<Cmd>BufferGoto 8<CR>")
+map("n", "<A-9>", "<Cmd>BufferGoto 9<CR>")
+map("n", "<A-0>", "<Cmd>BufferLast<CR>")
+map("n", "<A-p>", "<Cmd>BufferPin<CR>")
 
 -- windows - ctrl nav, fn resize
 map("n", "<C-h>", "<C-w>h")
@@ -55,10 +55,10 @@ map("n", "<leader>G", ":lua require('fzf-lua').grep_cword()<CR>") --grep word un
 -- misc
 map("n", "<leader>s", ":%s//g<Left><Left>") --replace all
 map("n", "<leader>t", ":NvimTreeToggle<CR>") --open file explorer
-map("n", "<leader>p", switch_theme) --cycle themes
-map("n", "<leader>P", ":PlugInstall<CR>") --vim-plug
-map('n', '<leader>z', ":lua require('FTerm').open()<CR>") --open term
-map('t', '<Esc>', '<C-\\><C-n><CMD>lua require("FTerm").close()<CR>') --preserves session
+map("n", "<leader>P", switch_theme) --cycle themes
+--map("n", "<leader>p", ":PlugInstall<CR>") --vim-plug
+map("n", "<leader>z", ":lua require('FTerm').open()<CR>") --open term
+map("t", "<Esc>", '<C-\\><C-n><CMD>lua require("FTerm").close()<CR>') --preserves session
 map("n", "<leader>w", ":w<CR>") --write but one less key
 map("n", "<leader>d", ":w ") --duplicate to new name
 map("n", "<leader>x", "<cmd>!chmod +x %<CR>") --make a file executable
@@ -67,7 +67,8 @@ map("n", "<leader>R", ":so %<CR>") --reload neovim config
 map("n", "<leader>u", ':silent !xdg-open "<cWORD>" &<CR>') --open a url under cursor
 map("v", "<leader>i", "=gv") --auto indent
 map("n", "<leader>W", ":set wrap!<CR>") --toggle wrap
-map("n", "<leader>l", ":Twilight<CR>") --surrounding dim
+map("n", "<leader>p", ":Twilight<CR>") --surrounding dim
+map("n", "<leader>a", ":Alpha<CR>") -- Back to main Dashboard
 
 -- decisive csv
 map("n", "<leader>csa", ":lua require('decisive').align_csv({})<cr>")
@@ -75,18 +76,41 @@ map("n", "<leader>csA", ":lua require('decisive').align_csv_clear({})<cr>")
 map("n", "[c", ":lua require('decisive').align_csv_prev_col()<cr>")
 map("n", "]c", ":lua require('decisive').align_csv_next_col()<cr>")
 
+-- latex math editing
+--map("n", "<leader>L", "")
+map("n", "<leader>lp", "!zathura <C-r>= expand('%:r')<cr>.pdf &<cr>")
+--map("n", "<leader>l", "")
+--map("n", "<leader>l", "")
+--map("n", "<leader>l", "")
+--map("n", "<leader>l", "")
+
+-- diagnostics tools
+vim.keymap.set("n", "<leader>ee", vim.diagnostic.open_float, { desc = "Open floating diagnostic message" })
+vim.keymap.set("n", "[d", function()
+	vim.diagnostic.jump({ count = -1, float = true })
+end, { desc = "Go to previous diagnostic message" })
+vim.keymap.set("n", "]d", function()
+	vim.diagnostic.jump({ count = 1, float = true })
+end, { desc = "Go to next diagnostic message" })
+vim.keymap.set("n", "<leader>el", vim.diagnostic.setloclist, { desc = "Open diagnostic quickfix list" })
+
+-- For critical error
+vim.keymap.set("n", "[E", function()
+	vim.diagnostic.jump({ count = -1, float = true, severity = vim.diagnostic.severity.ERROR })
+end, { desc = "Go to previous ERROR" })
+vim.keymap.set("n", "]E", function()
+	vim.diagnostic.jump({ count = 1, float = true, severity = vim.diagnostic.severity.ERROR })
+end, { desc = "Go to next ERROR" })
 
 map("n", "<leader>H", function() --toggle htop in term
-    _G.htop:toggle()
+	_G.htop:toggle()
 end)
-
 
 map("n", "<leader>ma", function() --quick make in dir of buffer
 	local bufdir = vim.fn.expand("%:p:h")
 	vim.cmd("lcd " .. bufdir)
 	vim.cmd("!sudo make uninstall && sudo make clean install %")
 end)
-
 
 map("n", "<leader>nn", function() --toggle relative vs absolute line numbers
 	if vim.wo.relativenumber then
@@ -96,3 +120,8 @@ map("n", "<leader>nn", function() --toggle relative vs absolute line numbers
 		vim.wo.relativenumber = true
 	end
 end)
+
+-- iron nvim
+
+--R nvim
+vim.keymap.set("n", "<Leader>rE", ":RAction all<CR>", { desc = "Send entire file to R console" })

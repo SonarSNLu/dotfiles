@@ -5,10 +5,11 @@ require("conform").setup({
 		lua = { "stylua" },
 		python = { "isort", "black" },
 		cpp = { "clang-format" },
-		sql = { "sql-formatter" }, -- sqlfmt for more advanced use later
-
+		sql = { "sqlfmt" }, -- sqlfmt for more advanced use later
+		tex = {},
 		r = { "air" }, -- Formatter for R (Tidyverse style)
 		rust = { "rustfmt" },
+		yaml = { "actionlint" },
 
 		-- Standard Web App Configuration
 		javascript = { "prettier" },

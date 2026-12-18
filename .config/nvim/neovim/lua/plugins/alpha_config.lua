@@ -3,7 +3,7 @@ local dashboard = require("alpha.themes.dashboard")
 
 dashboard.section.buttons.val = {
 	dashboard.button("e", "  New file", ":ene <BAR> startinsert <CR>"),
-	dashboard.button("f", "󰍉  Find file", ":lua require('fzf-lua').files() <CR>"),
+	dashboard.button("f", "󰍉  Find file", ":lua require('fzf-lua').files({ no_ignore = true}) <CR>"),
 	dashboard.button("t", "  Browse cwd", ":NvimTreeOpen<CR>"),
 	dashboard.button("r", "  Browse src", ":e ~/.local/src/<CR>"),
 	dashboard.button("s", "󰯂  Browse scripts", ":e ~/scripts/<CR>"),
@@ -14,7 +14,7 @@ dashboard.section.buttons.val = {
 }
 
 dashboard.section.footer.val = function()
-  return vim.g.startup_time_ms or "[[  ]]"
+	return vim.g.startup_time_ms or "[[  ]]"
 end
 
 dashboard.section.buttons.opts.hl = "Keyword"

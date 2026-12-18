@@ -28,3 +28,4 @@ fi
 
 # Created by `pipx` on 2026-10-09 19:15:34
 export PATH="$PATH:/home/Bianfuwu/.local/bin"
+. "$HOME/.cargo/env"

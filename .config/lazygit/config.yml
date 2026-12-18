@@ -1,0 +1,6 @@
+os:
+  edit: "NVIM_APPNAME=nvim/neovim nvim {{filename}}"
+
+keybinding:
+  universal:
+    return: <c-q>

@@ -1,0 +1,19 @@
+Package: nvimcom
+Version: 0.9.97
+Date: 2026-09-19
+Title: Intermediate the Communication Between R and Neovim
+Authors@R: c(
+    person("Jakson", "Aquino", email = "jalvesaq@gmail.com",
+           role = c("aut", "cre")),
+    person("Philippe", "Massicotte", email = "pmassicotte@hotmail.com",
+           role = "aut"))
+Author: Jakson Aquino [aut, cre], Philippe Massicotte [aut]
+Maintainer: Jakson Aquino <jalvesaq@gmail.com>
+Depends: R (>= 4.1.0)
+Suggests: knitr, rmarkdown, quarto
+Imports: methods, tools
+Encoding: UTF-8
+Description: Provide a service to intermediate the communication between R and Neovim.
+License: GPL (>= 2)
+NeedsCompilation: yes
+Built: R 4.6.1; x86_64-pc-linux-gnu; 2026-10-20 00:31:42 UTC; unix
