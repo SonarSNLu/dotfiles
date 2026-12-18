@@ -2,20 +2,6 @@
 # see /usr/share/doc/bash/examples/startup-files (in the package bash-doc)
 # for examples
 
-# Enforce Wayland session flags for WSLg compatibility
-if [ -n "$WAYLAND_DISPLAY" ]; then
-    export XDG_SESSION_TYPE=wayland
-else
-    # Fallback if variable isn't automatically bound yet
-    export WAYLAND_DISPLAY=wayland-0
-    export XDG_SESSION_TYPE=wayland
-fi
-
-# Fix for local application runtime paths
-if [ -z "$XDG_RUNTIME_DIR" ]; then
-    export XDG_RUNTIME_DIR=/run/user/$(id -u)
-fi
-
 # If not running interactively, don't do anything
 case $- in
     *i*) ;;
@@ -44,10 +30,6 @@ HISTFILESIZE=2000
 # check the window size after each command and, if necessary,
 # update the values of LINES and COLUMNS.
 shopt -s checkwinsize
-
-# Default editor
-export EDITOR="nvim"
-
 
 # If set, the pattern "**" used in a pathname expansion context will
 # match all files and zero or more directories and subdirectories.
@@ -161,15 +143,5 @@ if [ -d "$FNM_PATH" ]; then
   eval "$(fnm env --shell bash)"
 fi
 
-# Show dir ls style when cd https://www.youtube.com/watch?v=DsmKmmKbz_4
-function cd() {
-  new_directory="$*";
-  if [ $# -eq 0 ]; then
-		  new_directory=${HOME};
-  fi;
-  builtin cd "${new_directory}" && /bin/ls -lhF --time-style=long-iso --color=auto --ignore=lost+found
-}
-
 #Wayland fix
-#unset WAYLAND_DISPLAY
-. "$HOME/.cargo/env"
+unset WAYLAND_DISPLAY

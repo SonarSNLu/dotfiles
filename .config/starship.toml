@@ -4,24 +4,24 @@ command_timeout = 2000
 scan_timeout = 2000
 
 format = """
-[█](fg:color_bg1)\
+[](fg:color_bg1)\
+$os\
 $username\
 $hostname\
-[█ ](fg:color_bg1 bg:color_bg2)\
+[ ](fg:color_bg1 bg:color_bg2)\
 $directory\
-[█ ](fg:color_bg2 bg:color_bg3)\
+[ ](fg:color_bg2 bg:color_bg3)\
 $git_branch\
 $git_status\
-${custom.ssh_keys}\
-[█ ](fg:color_bg3 bg:color_bg4)\
+[ ](fg:color_bg3 bg:color_bg4)\
 $c\
 $dotnet\
 $java\
 $kotlin\
 $nodejs\
-[█ ](fg:color_bg4 bg:color_bg5)\
+[ ](fg:color_bg4 bg:color_bg5)\
 $cmd_duration\
-[█ ](fg:color_bg5)\
+[ ](fg:color_bg5)\
 \n$character\
 """
 
@@ -29,11 +29,11 @@ palette = "obsidian_purpul"
 
 # Black Metal (Venom) base16: red #79241f is the base of the gradient
 [palettes.obsidian_purpul]
-color_bg1 = "#3f2946"
-color_bg2 = "#3f2946"
-color_bg3 = "#2a1c2f"
-color_bg4 = "#1a111d"
-color_bg5 = "#0a070c"
+color_bg1 = "#835692"
+color_bg2 = "#694575"
+color_bg3 = "#4f3458"
+color_bg4 = "#34223a"
+color_bg5 = "#1a111d"
 
 color_accent = "#e6dde9"
 color_gray = "#ffffff"
@@ -74,15 +74,6 @@ diverged = "⇕⇡${ahead_count}⇣${behind_count}"
 format = '[( $all_status$ahead_behind)]($style)'
 style = "bold bg:color_bg3 fg:color_bright"
 
-[custom.ssh_keys]
-description = "SSH agent active with keys"
-when = "ssh-add -l 2>/dev/null | grep -E -q '^[0-9]|SHA256|MD5'"
-command = "echo '⠀'"
-format = "[ ]($style)[$output]($style)"
-style = "bold green bg:color_bg3"
-shell = ["bash", "--noprofile", "--norc"]
-
-
 [hostname]
 format = "[@$hostname]($style)"
 ssh_only = true
@@ -97,7 +88,7 @@ disabled = false
 [username]
 disabled = false
 format = "[$user]($style)"
-show_always = true
+show_always = false
 style_root = "bold bg:color_bg1 fg:color_bright"
 style_user = "bg:color_bg1 fg:color_white"
 

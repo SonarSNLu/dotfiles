@@ -1,12 +1,9 @@
-# ignore global but not directory
-*
-!*/
+!/.gitignore
 
-
-
-# igonre explicitly
+# igonre
+/*
 .ssh/
-venv/**
+
 .bash_history
 .bash_logout
 .wget-hsts
@@ -17,15 +14,11 @@ venv/**
 .vscode-server/
 .vscode-remote-containers/
 wezterm-config/
-development/**
+
 
 # whitelist
 !/.bashrc
-!/.bash_aliases
 !/.profile
 !/starship.toml
 !/.config/
-!/.config/**
-!/R/
-!/R/**
 
