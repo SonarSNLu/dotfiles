@@ -25,4 +25,4 @@ development/**
 !/starship.toml
 !/.config/
 !/.config/**
-
+!/wezterm/**
