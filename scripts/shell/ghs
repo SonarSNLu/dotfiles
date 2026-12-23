@@ -1,0 +1,49 @@
+#!/bin/env zsh
+
+# ---- GitHub account switcher -------------------------------------------------------------
+export SSH_AUTH_SOCK="$HOME/.ssh/gh-agent.sock"   # one agent shared by all terminals
+
+_gh_agent() {
+  ssh-add -l >/dev/null 2>&1
+  if [ $? -eq 2 ]; then                            # no agent reachable -> start one
+    rm -f "$SSH_AUTH_SOCK"
+    ssh-agent -a "$SSH_AUTH_SOCK" >/dev/null
+  fi
+}
+
+# profile name -> key filename in ~/.ssh   (add a line per account)
+typeset -A GH_KEYS=(
+  [sonar]=id_ed25519_SonarSNU
+  [portabella]=id_ed25519_Cheeba
+# [work]=id_ed25519_work
+)
+
+ghs() {
+  _gh_agent
+  case "$1" in
+    "")       ssh-add -l ;;                                  # what's unlocked now
+    off|lock) ssh-add -D ;;                                  # lock everything now
+    ls)       printf '%s\n' "${(k)GH_KEYS[@]}" | sort ;;     # list profiles
+    *)
+      local key="$HOME/.ssh/${GH_KEYS[$1]}"
+      if [ -z "${GH_KEYS[$1]}" ] || [ ! -f "$key" ]; then
+        echo "unknown profile or missing key file: $1"; return 1
+      fi
+      ssh-add -D 2>/dev/null                                 # lock all others first
+      ssh-add -t "${2:-4h}" "$key" ;;                        # unlock this one
+  esac
+}
+
+# Zsh Tab Completion
+_ghs_complete() {
+  local -a profiles
+  profiles=(ls off lock ${(k)GH_KEYS})
+  compadd -a profiles
+}
+
+# Only register completion if compinit is loaded
+if (( $+functions[compdef] )); then
+  compdef _ghs_complete ghs
+fi
+
+alias llock='ghs off && vlock' # so vlock locking the terminal also off the ssh credential
