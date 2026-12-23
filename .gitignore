@@ -3,6 +3,7 @@
 !*/
 
 
+
 # igonre explicitly
 .ssh/
 venv/**
@@ -25,4 +26,6 @@ development/**
 !/starship.toml
 !/.config/
 !/.config/**
-!/wezterm/**
+!/R/
+!/R/**
+
